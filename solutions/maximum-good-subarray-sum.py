@@ -9,7 +9,7 @@ class Solution:
             curr += num
             v1 = num - k
             v2 = num + k
-            res = max(res, curr - seen[v1])
-            res = max(res, curr - seen[v2])
+            res = max(res, curr - seen[v1] + v1)
+            res = max(res, curr - seen[v2] + v2)
             seen[num] = min(seen[num], curr)
         return res
