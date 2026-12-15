@@ -12,4 +12,4 @@ class Solution:
             res = max(res, curr - seen[v1] + v1)
             res = max(res, curr - seen[v2] + v2)
             seen[num] = min(seen[num], curr)
-        return res
+        return res if res != -inf else 0
