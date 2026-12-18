@@ -3,25 +3,37 @@ class Solution:
         found = False
         adj = defaultdict(list)
         corr = defaultdict(set)
+        dp = defaultdict(lambda: inf)
         n = len(routes)
+        costs = [{} for _ in range(n)]
+
         for idx, rt in enumerate(routes):
             nr = len(rt)
             for i in range(nr):
+                costs[idx][rt[i]] = i
                 corr[rt[i]].add(idx)
                 if rt[i] == source:
                     found = True
-                adj[rt[i]].append(rt[(i+1)%nr])
-        print(corr)
-        # if not found:
-        #     return -1 
-        # dist = defaultdict(lambda: inf)
-        # heap = [(0, source)]
-        # dist[source] = 0
-        # while heap:
-        #     cost, node = heapq.heappop(heap)
-        #     for nei in adj[node]:
-        #         nc = cost + 1
-        #         if nc < dist[nei]:
-        #             dist[nei] = nc
-        #             heapq.heappush(heap, (dist[nei], nei))
-        # return dist[target] if target in dist else -1
+                adj[rt[i]].append((rt[(i+1)%nr], idx))
+
+        q = deque()
+        dist = [inf] * n
+        for idx in corr[source]:
+            q.append((source, idx))
+            dist[idx] = 0
+
+        while q:
+            node, idx = q.popleft()
+            if target in costs[idx]:
+                return dist[idx]
+            for nei, nidx in adj[node]:
+                ncost = dist[idx] + 1
+                if ncost < dist[nidx]:
+                    dist[nei] = ncost
+                    q.append((nei, nidx))
+        return -1
+
+            
+            
+
+        
