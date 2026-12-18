@@ -29,7 +29,7 @@ class Solution:
             for nei, nidx in adj[node]:
                 ncost = dist[idx] + 1
                 if ncost < dist[nidx]:
-                    dist[nei] = ncost
+                    dist[nidx] = ncost
                     q.append((nei, nidx))
         return -1
 
