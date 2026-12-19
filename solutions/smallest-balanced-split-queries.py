@@ -11,7 +11,7 @@ class Solution:
                     sr[s[i]] += 1
             for i in range(len(s)):
                 if c1 <= s[i] <= c2:
-                    sr[s[i]] += 1
+                    sl[s[i]] += 1
                 if c1 <= s[i] <= c2:
                     sr[s[i]] -= 1
                 if sr[s[i]] == 0:
