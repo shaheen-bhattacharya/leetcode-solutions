@@ -31,7 +31,7 @@ class SegTree:
         def dfs(node, l, r):
             if qr < l or ql > r:
                 return (0,inf)
-            if l <= ql <= qr <= r:
+            if ql <= l and r <= qr:
                 return self.tree[node]
             m = (l+r)//2
             vl, vr = dfs(2*node,l,m), dfs(2*node+1, m+1,r)
