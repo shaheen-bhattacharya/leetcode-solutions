@@ -1,44 +1,33 @@
+from collections import defaultdict, deque
+
 class Solution:
-    def numBusesToDestination(self, routes: list[list[int]], source: int, target: int) -> int:
-        found = False
-        adj = defaultdict(list)
+    def numBusesToDestination(self, routes, source, target):
+        if source == target:
+            return 0
+
         corr = defaultdict(set)
-        dp = defaultdict(lambda: inf)
-        n = len(routes)
-        costs = [set() for _ in range(n)]
 
         for idx, rt in enumerate(routes):
-            nr = len(rt)
-            for i in range(nr):
-                costs[idx].add(rt[i])
-                corr[rt[i]].add(idx)
-                if rt[i] == source:
-                    found = True
-                adj[rt[i]].append((rt[(i+1)%nr], idx))
+            for stop in rt:
+                corr[stop].add(idx)
 
-        # print(costs)
-        # print(corr)
         q = deque()
-        dist = [inf] * n
-        for idx in corr[source]:
-            q.append((source, idx))
-            dist[idx] = 0
+        visited = set()
 
-        print(adj)
+        for route in corr[source]:
+            q.append((route, 1))
+            visited.add(route)
+
         while q:
-            node, idx = q.popleft()
-            print(node, idx)
-            if target in costs[idx]:
-                return dist[idx]
-            for nei, nidx in adj[node]:
-                ncost = dist[idx] + 1
-                if ncost < dist[nidx]:
-                    dist[nidx] = ncost
-                    q.append((nei, nidx))
+            route, buses = q.popleft()
+
+            if target in routes[route]:
+                return buses
+
+            for stop in routes[route]:
+                for nxt_route in corr[stop]:
+                    if nxt_route not in visited:
+                        visited.add(nxt_route)
+                        q.append((nxt_route, buses + 1))
 
         return -1
-
-            
-            
-
-        
