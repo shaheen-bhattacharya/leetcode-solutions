@@ -17,7 +17,7 @@ class SegTree:
     def update(self, idx, val):
         def dfs(node, l, r):
             if l == r:
-                self.tree[idx] = (val, val)
+                self.tree[node] = (val, val)
                 return 
             m = (l+r)//2
             if m <= idx:
@@ -51,6 +51,7 @@ class Solution:
             tot += len(n2)
 
         mx, mn = st.query(0, k-1)
+        print(mn, mx)
         res = [mn, mx]
 
         while True:
