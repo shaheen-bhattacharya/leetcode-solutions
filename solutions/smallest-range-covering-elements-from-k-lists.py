@@ -53,7 +53,6 @@ class Solution:
             tot += len(n2)
 
         mx, mn = st.query(0, k-1)
-        print(mn, mx)
         res = [mn, mx]
 
         while True:
@@ -61,6 +60,7 @@ class Solution:
             mv = -mv
             heapq.heappush(heap, (-nums[i].pop(), i))
             mx, mn = st.query(0, k-1)
+            print(mn,mx)
             if mx-mn<res[1]-res[0]:
                 res = [mn,mx]
             elif mx-mn==res[1]-res[0] and mn < res[0]:
