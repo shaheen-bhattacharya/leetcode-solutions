@@ -58,6 +58,8 @@ class Solution:
         while True:
             mv, i = heapq.heappop(heap)
             mv = -mv
+            if len(nums[i]) == 0:
+                break
             lst = nums[i].pop()
             heapq.heappush(heap, (-lst, i))
             st.update(i, lst)
@@ -66,8 +68,7 @@ class Solution:
                 res = [mn,mx]
             elif mx-mn==res[1]-res[0] and mn < res[0]:
                 res = [mn,mx]
-            if len(nums[i]) == 0:
-                break
+            
         return res
             
 
