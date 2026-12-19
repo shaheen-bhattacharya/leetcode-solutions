@@ -41,7 +41,9 @@ class SegTree:
 class Solution:
     def smallestRange(self, nums: list[list[int]]) -> list[int]:
         k = len(nums)
-        maxv = [nums[i][0] for i in range(k)]
+        maxv = []
+        for i in range(k):
+            maxv.append(nums[i].pop())
         st = SegTree(maxv)
         heap = []
         for i, v in enumerate(maxv):
