@@ -16,14 +16,15 @@ class Solution:
                     found = True
                 adj[rt[i]].append((rt[(i+1)%nr], idx))
 
-        print(costs)
-        print(corr)
+        # print(costs)
+        # print(corr)
         q = deque()
         dist = [inf] * n
         for idx in corr[source]:
             q.append((source, idx))
             dist[idx] = 0
 
+        print(adj)
         while q:
             node, idx = q.popleft()
             print(node, idx)
