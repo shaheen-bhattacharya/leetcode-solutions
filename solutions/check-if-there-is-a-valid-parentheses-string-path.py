@@ -22,6 +22,7 @@ class Solution:
                             dp[r][c][d+1] += dp[r][c-1][d]
                         if grid[r][c] == ")" and d - 1 >= 0:
                             dp[r][c][d-1] += dp[r][c-1][d]
+        print(dp)
         return dp[-1][-1][0] > 0
 
                         
