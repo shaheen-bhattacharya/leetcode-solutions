@@ -68,7 +68,6 @@ class Solution:
                 res = [mn,mx]
             elif mx-mn==res[1]-res[0] and mn < res[0]:
                 res = [mn,mx]
-            
         return res
             
 
