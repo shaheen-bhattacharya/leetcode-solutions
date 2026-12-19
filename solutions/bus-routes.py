@@ -5,17 +5,18 @@ class Solution:
         corr = defaultdict(set)
         dp = defaultdict(lambda: inf)
         n = len(routes)
-        costs = [{} for _ in range(n)]
+        costs = [set() for _ in range(n)]
 
         for idx, rt in enumerate(routes):
             nr = len(rt)
             for i in range(nr):
-                costs[idx][rt[i]] = i
+                costs[idx].add(rt[i])
                 corr[rt[i]].add(idx)
                 if rt[i] == source:
                     found = True
                 adj[rt[i]].append((rt[(i+1)%nr], idx))
 
+        print(costs)
         q = deque()
         dist = [inf] * n
         for idx in corr[source]:
@@ -24,6 +25,7 @@ class Solution:
 
         while q:
             node, idx = q.popleft()
+            print(node, idx)
             if target in costs[idx]:
                 return dist[idx]
             for nei, nidx in adj[node]:
@@ -31,6 +33,7 @@ class Solution:
                 if ncost < dist[nidx]:
                     dist[nidx] = ncost
                     q.append((nei, nidx))
+
         return -1
 
             
