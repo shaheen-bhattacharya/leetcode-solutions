@@ -20,7 +20,7 @@ class SegTree:
                 self.tree[node] = (val, val)
                 return 
             m = (l+r)//2
-            if m <= idx:
+            if idx <= m:
                 dfs(2*node, l, m)
             else:
                 dfs(2*node+1, m+1, r)
