@@ -24,7 +24,7 @@ class SegTree:
                 dfs(2*node, l, m)
             else:
                 dfs(2*node+1, m+1, r)
-            self.tree[node] = (max(self.tree[2*node], self.tree[2*node+1]), min(self.tree[2*node], self.tree[2*node+1]))
+            self.tree[node] = (max(self.tree[2*node][0], self.tree[2*node+1][0]), min(self.tree[2*node][1], self.tree[2*node+1][1]))
         dfs(1, 0, self.n - 1)
 
     def query(self, ql, qr):
@@ -58,9 +58,10 @@ class Solution:
         while True:
             mv, i = heapq.heappop(heap)
             mv = -mv
-            heapq.heappush(heap, (-nums[i].pop(), i))
+            lst = nums[i].pop()
+            heapq.heappush(heap, (-lst, i))
+            st.update(i, lst)
             mx, mn = st.query(0, k-1)
-            print(mn,mx)
             if mx-mn<res[1]-res[0]:
                 res = [mn,mx]
             elif mx-mn==res[1]-res[0] and mn < res[0]:
