@@ -14,7 +14,8 @@ class Solution:
             if j < n:
                 left = (coins[i][0] + k - coins[j][0]) * coins[j][2]
                 res = max(res, amt + left)
-            amt -= (coins[i][1] - coins[i][0]+1) * coins[i][2]
+            if j > i:
+                amt -= (coins[i][1] - coins[i][0]+1) * coins[i][2]
         
         j = n-1
         amt = 0
@@ -25,7 +26,8 @@ class Solution:
             if j >= 0:
                 left = (coins[j][1] - (coins[i][1] - k)) * coins[j][2]
                 res = max(res, amt + left)
-            amt -= (coins[i][1] - coins[i][0]+1) * coins[i][2]
+            if j > i:
+                amt -= (coins[i][1] - coins[i][0]+1) * coins[i][2]
         return res 
 
 
