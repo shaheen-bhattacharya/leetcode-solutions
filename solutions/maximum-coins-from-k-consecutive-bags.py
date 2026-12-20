@@ -22,7 +22,7 @@ class Solution:
                 amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
                 j -= 1
             if j >= 0:
-                left = (coins[j][1] - (coins[i][1] - k)) * coins[j][2]
+                left = (coins[j][1] - (coins[i][1] - k + 1)) * coins[j][2]
                 res = max(res, amt + left)
         return res 
 
