@@ -12,17 +12,17 @@ class Solution:
                 amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
                 j += 1
             if j < n:
-                left = (coins[i][0] + k - coins[j][0] - 1) * coins[j][2]
+                left = (coins[i][0] + k - coins[j][0]) * coins[j][2]
                 res = max(res, amt + left)
         
         j = n-1
         amt = 0
         for i in range(n-1, -1, -1):
             while j >= 0 and coins[i][1] - coins[j][0] < k:
-                amt += (coins[i][0] - coins[j][0] + 1) * coins[j][2]
+                amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
                 j -= 1
             if j >= 0:
-                left = (coins[j][1] - (coins[i][1] - k - 1)) * coins[j][2]
+                left = (coins[j][1] - (coins[i][1] - k)) * coins[j][2]
                 res = max(res, amt + left)
         return res 
 
