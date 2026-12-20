@@ -3,37 +3,43 @@ class Solution:
         coins.sort()
         n = len(coins)
 
-        j = 0
-        res = max(min(k, r - l + 1) * c for l, r, c in coins)
-        amt = 0
-
-        # Sweep from left to right
+        prefix = [0] * (n + 1)
         for i in range(n):
-            while j < n and coins[j][1] - coins[i][0] < k:
-                amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
+            l, r, c = coins[i]
+            prefix[i + 1] = prefix[i] + (r - l + 1) * c
+
+        res = 0
+
+        # Window starts at an interval's left endpoint
+        j = 0
+        for i in range(n):
+            start = coins[i][0]
+            end = start + k - 1
+
+            while j < n and coins[j][1] <= end:
                 j += 1
 
-            if j < n:
-                left = (coins[i][0] + k - coins[j][0]) * coins[j][2]
-                res = max(res, amt + left)
+            total = prefix[j] - prefix[i]
 
-            if j > i:
-                amt -= (coins[i][1] - coins[i][0] + 1) * coins[i][2]
+            if j < n and coins[j][0] <= end:
+                total += (end - coins[j][0] + 1) * coins[j][2]
 
-        # Sweep from right to left
-        j = n - 1
-        amt = 0
+            res = max(res, total)
 
-        for i in range(n - 1, -1, -1):
-            while j >= 0 and coins[i][1] - coins[j][0] < k:
-                amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
-                j -= 1
+        # Window ends at an interval's right endpoint
+        j = 0
+        for i in range(n):
+            start = coins[i][1] - k + 1
+            end = coins[i][1]
 
-            if j >= 0:
-                left = (coins[j][1] - (coins[i][1] - k)) * coins[j][2]
-                res = max(res, amt + left)
+            while j < n and coins[j][1] < start:
+                j += 1
 
-            if j < i:
-                amt -= (coins[i][1] - coins[i][0] + 1) * coins[i][2]
+            total = prefix[i + 1] - prefix[j]
+
+            if j < i + 1 and coins[j][0] < start:
+                total -= (start - coins[j][0]) * coins[j][2]
+
+            res = max(res, total)
 
         return res
