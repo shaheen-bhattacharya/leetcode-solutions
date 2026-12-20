@@ -4,7 +4,7 @@ class Solution:
         n = len(coins)
 
         j = 0
-        res = 0
+        res = max(min(k,r-l+1)*c for l,r,c in coins)
         amt = 0
 
         for i in range(n):
