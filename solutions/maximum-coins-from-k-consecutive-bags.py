@@ -12,7 +12,7 @@ class Solution:
                 amt += (coins[j][1] - coins[j][0] + 1) * coins[j][2]
                 j += 1
             if j < n:
-                left = (coins[i][0] + k - coins[j][0]) * coins[j][2]
+                left = (coins[i][0] + k - 1 - coins[j][0]) * coins[j][2]
                 res = max(res, amt + left)
         
         j = n-1
