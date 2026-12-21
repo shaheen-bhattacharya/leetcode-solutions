@@ -10,18 +10,17 @@ class Solution:
         def dfs(node):
             nonlocal res
             if not node:
-                return True, 0
+                return True, 0, inf, -inf
 
-            lgood, lval = dfs(node.left)
-            rgood, rval = dfs(node.right)
+            lgood, lval, lmx, lmn = dfs(node.left)
+            rgood, rval, rmx, rmn = dfs(node.right)
 
-            l = node.left.val if node.left else -inf
-            r = node.right.val if node.right else inf
+            l, r = min(lmn, rmn, node.val), max(lmx, rmx, node.val)
              
-            if not (l < node.val < r and lgood and rgood):
-                return False, -1
+            if not (lmx < node.val < rmn and lgood and rgood):
+                return False, -1, inf, -inf
             res = max(res, lval + rval + node.val)
-            return True, lval+rval+node.val
+            return True, lval+rval+node.val, l, r
         dfs(root)
         return res
             
