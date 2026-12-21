@@ -6,7 +6,7 @@
 #         self.right = right
 class Solution:
     def maxSumBST(self, root: TreeNode | None) -> int:
-        res = -inf
+        res = 0
         def dfs(node):
             nonlocal res
             if not node:
