@@ -10,7 +10,7 @@ class Solution:
         def dfs(node):
             nonlocal res
             if not node:
-                return True, 0, inf, -inf
+                return True, 0, -inf, inf
 
             lgood, lval, lmx, lmn = dfs(node.left)
             rgood, rval, rmx, rmn = dfs(node.right)
