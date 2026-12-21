@@ -15,10 +15,11 @@ class Solution:
             lgood, lval, lmx, lmn = dfs(node.left)
             rgood, rval, rmx, rmn = dfs(node.right)
 
-            l, r = min(lmn, rmn, node.val), max(lmx, rmx, node.val)
              
             if not (lmx < node.val < rmn and lgood and rgood):
                 return False, -1, inf, -inf
+            l, r = min(lmn, rmn, node.val), max(lmx, rmx, node.val)
+            
             res = max(res, lval + rval + node.val)
             return True, lval+rval+node.val, l, r
         dfs(root)
