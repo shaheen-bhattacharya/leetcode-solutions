@@ -21,7 +21,7 @@ class Solution:
             l, r = min(lmn, rmn, node.val), max(lmx, rmx, node.val)
             
             res = max(res, lval + rval + node.val)
-            return True, lval+rval+node.val, l, r
+            return True, lval+rval+node.val, r, l
         dfs(root)
         return res
             
