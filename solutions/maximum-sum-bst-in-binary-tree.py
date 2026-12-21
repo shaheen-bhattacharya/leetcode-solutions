@@ -11,7 +11,6 @@ class Solution:
             nonlocal res
             if not node:
                 return True, 0
-            res = max(res, node.val)
 
             lgood, lval = dfs(node.left)
             rgood, rval = dfs(node.right)
