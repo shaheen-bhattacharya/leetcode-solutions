@@ -56,10 +56,6 @@ class LFUCache:
         return node.val        
 
     def put(self, key: int, value: int) -> None:
-        if self.capacity == 0:
-            return
-
-        # Case 1: Key already exists
         if key in self.corr:
             node = self.corr[key]
             node.val = value
@@ -69,20 +65,16 @@ class LFUCache:
             self.insert(node, cnt + 1)
             return
 
-        # Case 2: New key, but cache is full
         if len(self.corr) == self.capacity:
             head = self.freq[self.mf]
-            victim = head.next
+            node = head.next
+            self.delete(head.next, False)
+            del self.corr[node.key]
 
-            self.delete(victim, False)
-            del self.corr[victim.key]
-
-        # Case 3: Insert new key with frequency 1
         node = Node(key, value)
-        self.corr[key] = node
+        node.cnt = 1
         self.insert(node, 1)
-        self.mf = 1
-
+        
 
 # Your LFUCache object will be instantiated and called as such:
 # obj = LFUCache(capacity)
