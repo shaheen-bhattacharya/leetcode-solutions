@@ -64,7 +64,7 @@ class LFUCache:
         self.delete(node)
         self.insert(node, cnt+1)
 
-        if len(self.corr) > self.capacity:
+        if len(self.corr) == self.capacity:
             head = self.freq[self.mf]
             node = head.next
             self.delete(head.next)
