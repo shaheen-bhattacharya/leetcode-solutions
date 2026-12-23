@@ -4,7 +4,7 @@ class Node:
         self.val = val
         self.next = None
         self.prev = None
-        self.cnt = 0 
+        self.cnt = 1
 
 class LFUCache:
     def __init__(self, capacity: int):
@@ -14,15 +14,17 @@ class LFUCache:
         self.corr = {}
         self.mf = 1
     
-    def delete(self, node):
+    def delete(self, node, upd=True):
         if node.cnt == 0:
             return 
         nxt = node.next
         prev = node.prev
-        # del self.corr[node.key]
         nxt.prev = prev
         prev.next = nxt
-        if self.freq[node.cnt].next == self.tails[node.cnt] and self.mf == node.cnt:
+
+        if (upd and
+        self.freq[node.cnt].next == self.tails[node.cnt] and
+        self.mf == node.cnt):
             self.mf = node.cnt + 1
 
     def insert(self, node, cnt):
@@ -54,22 +56,32 @@ class LFUCache:
         return node.val        
 
     def put(self, key: int, value: int) -> None:
-        if key not in self.corr:
-            node = Node(key, value)
-            self.corr[key] = node
-        
-        node = self.corr[key]
-        node.val = value
-        cnt = node.cnt
-        self.delete(node)
-        self.insert(node, cnt+1)
+        if self.capacity == 0:
+            return
 
+        # Case 1: Key already exists
+        if key in self.corr:
+            node = self.corr[key]
+            node.val = value
+
+            cnt = node.cnt
+            self.delete(node)
+            self.insert(node, cnt + 1)
+            return
+
+        # Case 2: New key, but cache is full
         if len(self.corr) == self.capacity:
             head = self.freq[self.mf]
-            node = head.next
-            self.delete(head.next)
-            del self.corr[node.key]
+            victim = head.next
 
+            self.delete(victim, False)
+            del self.corr[victim.key]
+
+        # Case 3: Insert new key with frequency 1
+        node = Node(key, value)
+        self.corr[key] = node
+        self.insert(node, 1)
+        self.mf = 1
 
 
 # Your LFUCache object will be instantiated and called as such:
