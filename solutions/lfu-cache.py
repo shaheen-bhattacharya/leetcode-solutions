@@ -1,76 +1,74 @@
 class Node:
-    def __init__(self, val, uses, key):
-        self.val = val
-        self.uses = uses
-        self.next = None 
-        self.prev = None
+    def __init__(self, key=-1, val=-1):
         self.key = key
+        self.val = val
+        self.next = None
+        self.prev = None
+        self.cnt = 0 
 
 class LFUCache:
-
     def __init__(self, capacity: int):
         self.capacity = capacity
-        def ml():
-            head = Node(-1, -1, -1)
-            tail = Node(-1, -1, -2)
+        self.freq = {}
+        self.tails = {}
+        self.corr = {}
+        self.mf = 0
+    
+    def delete(self, node):
+        if node.cnt == 0:
+            return 
+        nxt = node.next
+        prev = node.prev
+        del self.corr[node.key]
+        nxt.prev = prev
+        prev.next = nxt
+        if self.freq[node.cnt].next == self.tails[node.cnt] and self.mf == node.cnt:
+            self.mf = node.cnt + 1
+
+    def insert(self, node, cnt):
+        node.cnt = cnt
+        if cnt not in self.freq:
+            head = Node()
+            tail = Node()
             head.next = tail
             tail.prev = head
-            return (head, tail)
-        self.rmap = {}
-        self.lls = defaultdict(ml)
-        self.mu = 0
-    
-    def remove(self, node):
-        prev = node.prev
-        nxt = node.next
-        prev.next = nxt
-        nxt.prev = prev
-        node.next = None
-        node.prev = None
-    
-    def insert(self, node, key):
-        head, tail = self.lls[key]
+            self.freq[cnt] = head
+            self.tails[cnt] = tail
+            if cnt < self.mf:
+                self.mf = cnt
+
+        tail = self.tails[cnt]
         prev = tail.prev
         prev.next = node
         node.prev = prev
         node.next = tail
         tail.prev = node
-        
+
     def get(self, key: int) -> int:
-        if key not in self.rmap:
+        if key not in self.corr:
             return -1
-        node = self.rmap[key]
-        head, tail = self.lls[node.uses]
-        self.remove(node)
-        if self.mu == node.uses and head.next == tail:
-            self.mu += 1
-        node.uses += 1
-        self.insert(node, node.uses)
-        return node.val
+        node = self.corr[key]   
+        cnt = node.cnt
+        self.delete(node)
+        self.insert(node, cnt+1)
+        return node.val        
 
     def put(self, key: int, value: int) -> None:
-        if key not in self.rmap:
-            if len(self.rmap) == self.capacity:
-                head, tail = self.lls[self.mu]
-                rnode = head.next
-                del self.rmap[rnode.key]
-                self.remove(rnode)
-
-            self.rmap[key] = Node(value, 1, key)
-            self.mu = 1
-            node = self.rmap[key]
-            self.insert(node, 1)
-        else:
-            node = self.rmap[key]
-            node.val = value
-            self.remove(node)
-            head, tail = self.lls[node.uses]
-            if self.mu == node.uses and head.next == tail:
-                self.mu += 1
-            node.uses += 1
-            self.insert(node, node.uses)
-
+        if key not in self.corr:
+            node = Node(key, value)
+            self.corr[key] = node
         
+        node = self.corr[key]
+        node.val = value
+        cnt = node.cnt
+        self.delete(node)
+        self.insert(node, cnt+1)
+
+        if len(self.corr) > self.capacity:
+            head = self.corr[self.mf]
+            self.delete(head.next)
+
+
 
 # Your LFUCache object will be instantiated and called as such:
 # obj = LFUCache(capacity)
