@@ -68,13 +68,14 @@ class LFUCache:
         if len(self.corr) == self.capacity:
             head = self.freq[self.mf]
             node = head.next
-            self.delete(head.next, False)
+            self.delete(node, False)
             del self.corr[node.key]
 
         node = Node(key, value)
         node.cnt = 1
         self.insert(node, 1)
         self.corr[key] = node
+        self.mf = 1
         
 
 # Your LFUCache object will be instantiated and called as such:
