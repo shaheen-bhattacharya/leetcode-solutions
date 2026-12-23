@@ -12,14 +12,14 @@ class LFUCache:
         self.freq = {}
         self.tails = {}
         self.corr = {}
-        self.mf = 0
+        self.mf = 1
     
     def delete(self, node):
         if node.cnt == 0:
             return 
         nxt = node.next
         prev = node.prev
-        del self.corr[node.key]
+        # del self.corr[node.key]
         nxt.prev = prev
         prev.next = nxt
         if self.freq[node.cnt].next == self.tails[node.cnt] and self.mf == node.cnt:
@@ -34,7 +34,7 @@ class LFUCache:
             tail.prev = head
             self.freq[cnt] = head
             self.tails[cnt] = tail
-            if cnt < self.mf:
+            if cnt <= self.mf:
                 self.mf = cnt
 
         tail = self.tails[cnt]
@@ -66,7 +66,9 @@ class LFUCache:
 
         if len(self.corr) > self.capacity:
             head = self.freq[self.mf]
+            node = head.next
             self.delete(head.next)
+            del self.corr[node.key]
 
 
 
