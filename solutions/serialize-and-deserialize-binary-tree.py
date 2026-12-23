@@ -18,7 +18,7 @@ class Codec:
             arr.append(f"{node.val}|")
             q.append(node.left)
             q.append(node.right)  
-        return "".join(arr)
+        return "".join(arr)[::-1]
 
     def deserialize(self, data):
         root = TreeNode()
