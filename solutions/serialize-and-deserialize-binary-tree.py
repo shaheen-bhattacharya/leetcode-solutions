@@ -21,24 +21,29 @@ class Codec:
         return "".join(arr)
 
     def deserialize(self, data):
-        root = TreeNode()
         arr = data.split("|")
         arr.pop()
-        # print(arr)
-
-        def dfs(idx):
-            val = int(arr[idx]) if arr[idx] != "*" else None
-            if val == None:
-                return None
-            node = TreeNode(val)
-            if 2*idx+1 < len(arr):
-                node.left = dfs(2*idx+1)
-            if 2*idx+2 < len(arr):
-                node.right = dfs(2*idx+2)
-            return node
-        return dfs(0)
-
-            
+        if arr[0] == "*":
+            return None
+        root = TreeNode(int(arr[0]))
+        q = deque([(root)])
+        i = 0
+        while q:
+            node = q.popleft()
+            if i >= len(arr):
+                continue 
+            lval = arr[i]
+            i += 1
+            if i < len(arr):
+                rval = arr[i]
+            i += 1
+            if lval != "*":
+                node.left = TreeNode(int(lval))
+                q.append(node.left)
+            if rval != "*":
+                node.right = TreeNode(int(rval))
+                q.append(node.right)
+        return root
 
 
 
