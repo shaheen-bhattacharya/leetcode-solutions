@@ -17,13 +17,13 @@ class Codec:
                 continue
             arr.append(f"{node.val}|")
             q.append(node.left)
-            q.append(node.right)    
+            q.append(node.right)  
         return "".join(arr)
 
     def deserialize(self, data):
         root = TreeNode()
         arr = data.split("|")
-        print(arr)
+        print(data)
 
         # def dfs(idx):
         #     val = int(arr[idx]) if arr[idx] != "*" else None
