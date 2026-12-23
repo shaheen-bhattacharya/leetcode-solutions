@@ -27,7 +27,7 @@ class Codec:
             return None
         root = TreeNode(int(arr[0]))
         q = deque([(root)])
-        i = 0
+        i = 1
         while q:
             node = q.popleft()
             if i >= len(arr):
