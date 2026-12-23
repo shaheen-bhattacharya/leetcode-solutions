@@ -24,7 +24,6 @@ class Codec:
         root = TreeNode()
         arr = data.split("|")
         arr.pop()
-        print(arr)
 
         def dfs(idx):
             val = int(arr[idx]) if arr[idx] != "*" else None
