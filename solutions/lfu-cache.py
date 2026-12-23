@@ -74,6 +74,7 @@ class LFUCache:
         node = Node(key, value)
         node.cnt = 1
         self.insert(node, 1)
+        self.corr[key] = node
         
 
 # Your LFUCache object will be instantiated and called as such:
