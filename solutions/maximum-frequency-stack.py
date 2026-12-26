@@ -16,6 +16,7 @@ class FreqStack:
         x = self.groups[self.maxf].pop()
         if len(self.groups[self.maxf]) == 0:
             self.maxf -= 1
+        self.freq[x] -= 1
         return x
 
 
